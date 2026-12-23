@@ -1,6 +1,6 @@
 import { resolve } from "node:path";
 import { readFileSync, existsSync } from "node:fs";
-import { defineConfig, loadEnv, Plugin, createFilter, transformWithEsbuild } from "vite";
+import { defineConfig, loadEnv, Plugin, createFilter, transformWithOxc } from "vite";
 import react from "@vitejs/plugin-react";
 import tsconfigPaths from "vite-tsconfig-paths";
 
@@ -187,8 +187,8 @@ function svgrPlugin(): Plugin {
           },
         });
 
-        const res = await transformWithEsbuild(componentCode, id, {
-          loader: "jsx",
+        const res = await transformWithOxc(componentCode, id, {
+          lang: "jsx",
         });
 
         return {
